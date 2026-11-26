@@ -179,14 +179,19 @@
 
     %% step 2: crank sensor on D2, and the crank activity LED (D5)
     \forstep{2}{
-        % crank sensor straight into D2's own row (11): OUT in column i, and
-        % the 10k pull-up from column j into the + rail. The sensor faces
-        % away, so its OUT leg is on the left; GND is always the middle leg
+        % crank sensor into D2's own row (11): OUT in column i, and the 10k
+        % pull-up from column j into the + rail. The sensor faces us like
+        % every A3144 in the labs, so its legs are, left to right: +5V, GND,
+        % OUT. Its +5V and GND go to the rail holes right of the wheel
+        % sensor, so the OUT lead drops between the rail holes, runs back
+        % between the + rail and column j, and comes down beside the 10k
         \railresistor{resistor-10k.png}{11}
         \sensor{15.356}{crank sensor}
-        \offboard{leadsig}{14.856}{\rowx{11.5}}{15.0}{\hole{11}{i}}
+        \offboard{lead5v}{14.856}{\rowx{13.5}}{18.55}{\hole{13}{tp}}
         \offboard{leadgnd}{15.356}{\rowx{14}}{19.5}{\hole{14}{tm}}
-        \offboard{lead5v}{15.856}{\rowx{14.5}}{18.55}{\hole{15}{tp}}
+        \draw[leadsig] (15.856, 23.2) -- (15.856, 22.6) -- (\rowx{14.5}, 21.6)
+            -- (\rowx{14.5}, 16.85) -- (\rowx{11.5}, 16.85)
+            -- (\rowx{11.5}, 15.0) -- \hole{11}{i};
         % D5 -> 220 across the channel -> LED -> GND, all in row 20
         \patch[18]{8}{h}{20}{h}
         \channelresistor{resistor-220.png}{20}
